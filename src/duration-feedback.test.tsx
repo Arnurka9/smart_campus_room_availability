@@ -68,7 +68,7 @@ describe('Regression retest: overlap, blocked room, adjacent intervals, and immu
     // Engineering Hall 101 has Physics Lab from 780 (1:00 PM) to 870 (2:30 PM)
     const result = checkAvailability(ENG_ROOM, 750, 810, NOW);
     expect(result.available).toBe(false);
-    expect(result.issues.map((i) => i.code)).toContain('overlap');
+    expect(result.issues.map((i) => i.code)).toEqual(['overlap']);
     expect(result.conflict?.id).toBe('b2');
   });
 
