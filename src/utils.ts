@@ -58,10 +58,13 @@ export function validateInterval(start: number, end: number, currentTime: number
   const pastStart = pastStartIssue(start, currentTime);
   if (pastStart) issues.push(pastStart);
 
-  if (end - start > MAX_BOOKING_MINUTES) {
+  const duration = end - start;
+  if (duration > MAX_BOOKING_MINUTES) {
+    const excess = duration - MAX_BOOKING_MINUTES;
+    const unit = excess === 1 ? 'minute' : 'minutes';
     issues.push({
       code: 'too-long',
-      message: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. This interval is ${end - start} minutes.`,
+      message: `Maximum booking duration is ${MAX_BOOKING_MINUTES} minutes (2 hours). Your request is ${duration} minutes (${excess} ${unit} over the limit) — please shorten the interval to ${MAX_BOOKING_MINUTES} minutes or less.`,
     });
   }
 
